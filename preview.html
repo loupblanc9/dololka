@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System - Aperçu</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="utilities.css">
+  <style>
+    /* Styles supplémentaires pour la page de prévisualisation */
+    .preview-section {
+      margin-bottom: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border-color-light);
+    }
+    .preview-section:last-child {
+      border-bottom: none;
+    }
+    .preview-title {
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .preview-subtitle {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .grid-preview {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .hero-preview {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--bg-primary);
+    }
+    .product-preview {
+      display: grid;
+      gap: 3rem;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 768px) {
+      .product-preview {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    
+    <!-- En-tête de prévisualisation -->
+    <div class="preview-section">
+      <h1 class="preview-title">Design System - Aperçu Complet</h1>
+      <p class="text-lg text-secondary">
+        Visualisation de tous les composants et éléments du design system monochrome
+      </p>
+    </div>
+
+    <!-- Section Héro -->
+    <div class="preview-section">
+      <h2 class="preview-title">Section Héro (Page d'accueil)</h2>
+      <div class="hero-preview">
+        <span class="badge badge-outline" style="margin-bottom: 1.5rem; display: inline-block;">
+          Personnalisation professionnelle
+        </span>
+        <h1 style="font-size: 3rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text-primary);">
+          Personnalisez vos produits selon vos envies
+        </h1>
+        <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Textile, accessoires, objets ou véhicules. Créez des produits uniques 
+          avec notre plateforme de personnalisation en ligne. Qualité professionnelle, 
+          livraison rapide.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <button class="btn btn-primary btn-lg">Découvrir le catalogue</button>
+          <button class="btn btn-secondary btn-lg">Comment ça marche</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="preview-section">
+      <h2 class="preview-title">Boutons</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+        <button class="btn btn-primary">Principal</button>
+        <button class="btn btn-secondary">Secondaire</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-primary btn-sm">Petit</button>
+        <button class="btn btn-primary btn-lg">Grand</button>
+        <button class="btn btn-primary" disabled>Désactivé</button>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="preview-section">
+      <h2 class="preview-title">Badges</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <span class="badge badge-primary">Par défaut</span>
+        <span class="badge badge-secondary">Secondaire</span>
+        <span class="badge badge-outline">Contour</span>
+      </div>
+    </div>
+
+    <!-- Formulaires -->
+    <div class="preview-section">
+      <h2 class="preview-title">Formulaires</h2>
+      <div style="max-width: 500px;">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="exemple@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Votre message..." rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sélection</label>
+          <select class="form-select">
+            <option>Sélectionnez une option</option>
+            <option>Option 1</option>
+            <option>Option 2</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cartes -->
+    <div class="preview-section">
+      <h2 class="preview-title">Cartes</h2>
+      <div class="grid-preview">
+        <div class="card">
+          <div class="card-header">
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Carte Standard</h4>
+          </div>
+          <div class="card-body">
+            <p style="color: var(--text-secondary);">Contenu de la carte avec du texte descriptif.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary btn-sm">Action</button>
+          </div>
+        </div>
+
+        <div class="card card-interactive">
+          <div class="card-body">
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Carte Interactive</h4>
+            <p style="color: var(--text-secondary);">Cette carte est cliquable avec effet hover.</p>
+          </div>
+        </div>
+
+        <div class="card card-product">
+          <div class="card-image-container">
+            <div style="width: 100%; height: 200px; background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; color: var(--text-tertiary);">
+              Image Produit
+            </div>
+            <span class="card-product-badge">Nouveau</span>
+          </div>
+          <div class="card-body">
+            <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">T-Shirt Personnalisé</h4>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.875rem;">T-shirt en coton bio</p>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-weight: 600; font-size: 1.25rem;">29,99 €</span>
+              <button class="btn btn-primary btn-sm">Ajouter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Produit - Aperçu -->
+    <div class="preview-section">
+      <h2 class="preview-title">Page Produit - Aperçu</h2>
+      <div class="product-preview">
+        <!-- Zone image -->
+        <div>
+          <div style="aspect-ratio: 1; width: 100%; border-radius: var(--border-radius-lg); border: 1px solid var(--border-color-light); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+            <span style="color: var(--text-tertiary);">Image Produit</span>
+          </div>
+          <div style="text-align: center;">
+            <span class="badge badge-primary">En stock</span>
+          </div>
+        </div>
+
+        <!-- Informations -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div>
+            <span class="badge badge-outline" style="margin-bottom: 1rem; display: inline-block;">Textile</span>
+            <h1 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem;">T-Shirt Personnalisé</h1>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 0.5rem;">
+            <span style="font-size: 2.5rem; font-weight: 700;">24,99 €</span>
+            <span style="color: var(--text-secondary); font-size: 0.875rem;">TTC</span>
+          </div>
+          <div>
+            <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">Description</h3>
+            <p style="color: var(--text-secondary); line-height: 1.75;">
+              T-shirt en coton bio de qualité supérieure, idéal pour la personnalisation. 
+              Matière douce et résistante, disponible en plusieurs couleurs.
+            </p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+            <div style="text-align: center; padding: 1rem; border: 1px solid var(--border-color-light); border-radius: var(--border-radius-md); background: var(--bg-secondary);">
+              <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 0.25rem;">Livraison</div>
+              <div style="font-size: 0.75rem; color: var(--text-tertiary);">5-7 jours</div>
+            </div>
+            <div style="text-align: center; padding: 1rem; border: 1px solid var(--border-color-light); border-radius: var(--border-radius-md); background: var(--bg-secondary);">
+              <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 0.25rem;">Qualité</div>
+              <div style="font-size: 0.75rem; color: var(--text-tertiary);">Garantie</div>
+            </div>
+            <div style="text-align: center; padding: 1rem; border: 1px solid var(--border-color-light); border-radius: var(--border-radius-md); background: var(--bg-secondary);">
+              <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 0.25rem;">Support</div>
+              <div style="font-size: 0.75rem; color: var(--text-tertiary);">7j/7</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" style="width: 100%;">Personnaliser le produit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Palette de couleurs -->
+    <div class="preview-section">
+      <h2 class="preview-title">Palette de couleurs</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+        <div style="text-align: center;">
+          <div style="width: 100%; height: 100px; background: #000000; border-radius: var(--border-radius-md); margin-bottom: 0.5rem;"></div>
+          <div style="font-size: 0.875rem; font-weight: 600;">Noir</div>
+          <div style="font-size: 0.75rem; color: var(--text-tertiary);">#000000</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="width: 100%; height: 100px; background: #FFFFFF; border: 1px solid var(--border-color-light); border-radius: var(--border-radius-md); margin-bottom: 0.5rem;"></div>
+          <div style="font-size: 0.875rem; font-weight: 600;">Blanc</div>
+          <div style="font-size: 0.75rem; color: var(--text-tertiary);">#FFFFFF</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="width: 100%; height: 100px; background: #404040; border-radius: var(--border-radius-md); margin-bottom: 0.5rem;"></div>
+          <div style="font-size: 0.875rem; font-weight: 600;">Gris 700</div>
+          <div style="font-size: 0.75rem; color: var(--text-tertiary);">#404040</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="width: 100%; height: 100px; background: #737373; border-radius: var(--border-radius-md); margin-bottom: 0.5rem;"></div>
+          <div style="font-size: 0.875rem; font-weight: 600;">Gris 500</div>
+          <div style="font-size: 0.75rem; color: var(--text-tertiary);">#737373</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="width: 100%; height: 100px; background: #D4D4D4; border: 1px solid var(--border-color-light); border-radius: var(--border-radius-md); margin-bottom: 0.5rem;"></div>
+          <div style="font-size: 0.875rem; font-weight: 600;">Gris 300</div>
+          <div style="font-size: 0.75rem; color: var(--text-tertiary);">#D4D4D4</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="width: 100%; height: 100px; background: #F5F5F5; border: 1px solid var(--border-color-light); border-radius: var(--border-radius-md); margin-bottom: 0.5rem;"></div>
+          <div style="font-size: 0.875rem; font-weight: 600;">Gris 100</div>
+          <div style="font-size: 0.75rem; color: var(--text-tertiary);">#F5F5F5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typographie -->
+    <div class="preview-section">
+      <h2 class="preview-title">Typographie</h2>
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <h1 style="font-size: 3rem; font-weight: 700; line-height: 1.25;">Titre H1 - 48px</h1>
+        <h2 style="font-size: 2.25rem; font-weight: 700; line-height: 1.25;">Titre H2 - 36px</h2>
+        <h3 style="font-size: 1.875rem; font-weight: 600; line-height: 1.25;">Titre H3 - 30px</h3>
+        <h4 style="font-size: 1.5rem; font-weight: 600; line-height: 1.5;">Titre H4 - 24px</h4>
+        <p style="font-size: 1rem; line-height: 1.75; color: var(--text-primary);">
+          Texte standard - 16px. Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+          Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+        <p style="font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary);">
+          Texte petit - 14px. Ut enim ad minim veniam, quis nostrud exercitation.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

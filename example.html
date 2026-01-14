@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System - Exemple</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="utilities.css">
+</head>
+<body>
+  <div class="container" style="padding-top: var(--spacing-12); padding-bottom: var(--spacing-12);">
+    
+    <!-- Typographie -->
+    <section class="mb-12">
+      <h1>Titre Principal (H1)</h1>
+      <h2>Titre de Section (H2)</h2>
+      <h3>Titre de Sous-Section (H3)</h3>
+      <h4>Titre de Carte (H4)</h4>
+      <h5>Titre de Formulaire (H5)</h5>
+      <h6>Titre Petit (H6)</h6>
+      
+      <p class="text-lg">Texte large : Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <p>Texte standard : Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="text-sm">Texte petit : Ut enim ad minim veniam, quis nostrud exercitation.</p>
+      <p class="text-xs">Texte très petit (caption) : Duis aute irure dolor in reprehenderit.</p>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Boutons -->
+    <section class="mb-12">
+      <h2>Boutons</h2>
+      
+      <div class="flex flex-wrap gap-4 mb-6">
+        <button class="btn btn-primary">Bouton Primaire</button>
+        <button class="btn btn-secondary">Bouton Secondaire</button>
+        <button class="btn btn-danger">Bouton Danger</button>
+        <button class="btn btn-ghost">Bouton Ghost</button>
+      </div>
+      
+      <div class="flex flex-wrap gap-4 mb-6">
+        <button class="btn btn-primary btn-sm">Petit</button>
+        <button class="btn btn-primary">Standard</button>
+        <button class="btn btn-primary btn-lg">Grand</button>
+      </div>
+      
+      <div class="mb-6">
+        <button class="btn btn-primary btn-full">Bouton Pleine Largeur</button>
+      </div>
+      
+      <div class="flex flex-wrap gap-4">
+        <button class="btn btn-primary" disabled>Désactivé</button>
+        <button class="btn btn-secondary" disabled>Désactivé</button>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Cartes -->
+    <section class="mb-12">
+      <h2>Cartes</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-6);">
+        
+        <!-- Carte Standard -->
+        <div class="card">
+          <div class="card-header">
+            <h4>Carte Standard</h4>
+          </div>
+          <div class="card-body">
+            <p>Contenu de la carte avec du texte descriptif qui peut être assez long pour montrer comment le contenu s'affiche dans une carte.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary btn-sm">Action</button>
+          </div>
+        </div>
+        
+        <!-- Carte Interactive -->
+        <div class="card card-interactive">
+          <div class="card-body">
+            <h4>Carte Interactive</h4>
+            <p>Cette carte est cliquable. Survolez-la pour voir l'effet d'élévation.</p>
+          </div>
+        </div>
+        
+        <!-- Carte Produit -->
+        <div class="card card-product">
+          <div class="card-image-container">
+            <div style="width: 100%; height: 200px; background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; color: var(--text-tertiary);">
+              Image Produit
+            </div>
+            <span class="card-product-badge">Nouveau</span>
+          </div>
+          <div class="card-body">
+            <h4>T-Shirt Personnalisé</h4>
+            <p class="text-sm text-secondary mb-4">T-shirt en coton bio, personnalisable</p>
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-xl">29,99 €</span>
+              <button class="btn btn-primary btn-sm">Ajouter</button>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Formulaires -->
+    <section class="mb-12">
+      <h2>Formulaires</h2>
+      
+      <div style="max-width: 600px;">
+        
+        <!-- Input Standard -->
+        <div class="form-group">
+          <label for="email" class="form-label form-label-required">
+            Adresse email
+          </label>
+          <input 
+            type="email" 
+            id="email" 
+            class="form-input" 
+            placeholder="exemple@email.com"
+          >
+          <span class="form-help">Nous ne partagerons jamais votre email</span>
+        </div>
+        
+        <!-- Input avec Erreur -->
+        <div class="form-group">
+          <label for="password" class="form-label form-label-required">
+            Mot de passe
+          </label>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-input form-input-error" 
+            placeholder="••••••••"
+            value="123"
+          >
+          <span class="form-error">Le mot de passe doit contenir au moins 8 caractères</span>
+        </div>
+        
+        <!-- Textarea -->
+        <div class="form-group">
+          <label for="message" class="form-label form-label-optional">
+            Message personnalisé
+          </label>
+          <textarea 
+            id="message" 
+            class="form-textarea" 
+            placeholder="Votre message ici..."
+          ></textarea>
+        </div>
+        
+        <!-- Select -->
+        <div class="form-group">
+          <label for="size" class="form-label form-label-required">
+            Taille
+          </label>
+          <select id="size" class="form-select">
+            <option value="">Sélectionnez une taille</option>
+            <option value="xs">XS</option>
+            <option value="s">S</option>
+            <option value="m">M</option>
+            <option value="l">L</option>
+            <option value="xl">XL</option>
+          </select>
+        </div>
+        
+        <!-- Checkbox -->
+        <div class="form-group">
+          <label class="form-checkbox-label">
+            <input type="checkbox" class="form-checkbox">
+            J'accepte les <a href="#">conditions générales</a>
+          </label>
+        </div>
+        
+        <!-- Radio -->
+        <div class="form-group">
+          <label class="form-label">Méthode de livraison</label>
+          <label class="form-radio-label">
+            <input type="radio" name="delivery" class="form-radio" value="standard">
+            Livraison standard (5-7 jours)
+          </label>
+          <label class="form-radio-label">
+            <input type="radio" name="delivery" class="form-radio" value="express">
+            Livraison express (2-3 jours)
+          </label>
+        </div>
+        
+        <!-- Groupe de Champs -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstname" class="form-label">Prénom</label>
+            <input type="text" id="firstname" class="form-input" placeholder="Jean">
+          </div>
+          <div class="form-group">
+            <label for="lastname" class="form-label">Nom</label>
+            <input type="text" id="lastname" class="form-input" placeholder="Dupont">
+          </div>
+        </div>
+        
+        <!-- Input Désactivé -->
+        <div class="form-group">
+          <label for="disabled" class="form-label">Champ désactivé</label>
+          <input 
+            type="text" 
+            id="disabled" 
+            class="form-input" 
+            placeholder="Non modifiable"
+            disabled
+            value="Valeur fixe"
+          >
+        </div>
+        
+        <div class="flex gap-4 mt-8">
+          <button class="btn btn-primary">Valider</button>
+          <button class="btn btn-secondary">Annuler</button>
+        </div>
+        
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Badges & Tags -->
+    <section class="mb-12">
+      <h2>Badges & Tags</h2>
+      
+      <div class="flex flex-wrap gap-4">
+        <span class="badge badge-primary">Nouveau</span>
+        <span class="badge badge-secondary">Populaire</span>
+        <span class="badge badge-outline">En Stock</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Alertes -->
+    <section class="mb-12">
+      <h2>Alertes</h2>
+      
+      <div class="flex flex-col gap-4" style="max-width: 600px;">
+        <div class="alert alert-success">
+          <strong>Succès :</strong> Votre commande a été enregistrée avec succès.
+        </div>
+        
+        <div class="alert alert-error">
+          <strong>Erreur :</strong> Une erreur s'est produite lors du traitement de votre demande.
+        </div>
+        
+        <div class="alert alert-warning">
+          <strong>Attention :</strong> Votre panier sera vidé dans 10 minutes.
+        </div>
+        
+        <div class="alert alert-info">
+          <strong>Information :</strong> Les délais de livraison peuvent être prolongés pendant les fêtes.
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Loading States -->
+    <section class="mb-12">
+      <h2>États de Chargement</h2>
+      
+      <div class="flex flex-col gap-6">
+        <div>
+          <h4 class="mb-4">Skeleton</h4>
+          <div class="skeleton" style="width: 100%; height: 200px; max-width: 400px;"></div>
+        </div>
+        
+        <div>
+          <h4 class="mb-4">Spinner</h4>
+          <div class="flex items-center gap-4">
+            <span class="spinner"></span>
+            <span>Chargement en cours...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Palette de Couleurs -->
+    <section class="mb-12">
+      <h2>Palette de Couleurs</h2>
+      
+      <div class="mb-8">
+        <h3 class="mb-4">Noirs</h3>
+        <div class="flex flex-wrap gap-4">
+          <div style="width: 120px; text-align: center;">
+            <div style="width: 100%; height: 80px; background: var(--color-black); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-2);"></div>
+            <div class="text-xs">Noir<br>#000000</div>
+          </div>
+          <div style="width: 120px; text-align: center;">
+            <div style="width: 100%; height: 80px; background: var(--color-black-90); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-2);"></div>
+            <div class="text-xs">Noir 90%<br>#1A1A1A</div>
+          </div>
+          <div style="width: 120px; text-align: center;">
+            <div style="width: 100%; height: 80px; background: var(--color-black-80); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-2);"></div>
+            <div class="text-xs">Noir 80%<br>#333333</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mb-8">
+        <h3 class="mb-4">Gris</h3>
+        <div class="flex flex-wrap gap-4">
+          <div style="width: 120px; text-align: center;">
+            <div style="width: 100%; height: 80px; background: var(--color-gray-900); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-2);"></div>
+            <div class="text-xs">Gris 900<br>#1F1F1F</div>
+          </div>
+          <div style="width: 120px; text-align: center;">
+            <div style="width: 100%; height: 80px; background: var(--color-gray-700); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-2);"></div>
+            <div class="text-xs">Gris 700<br>#404040</div>
+          </div>
+          <div style="width: 120px; text-align: center;">
+            <div style="width: 100%; height: 80px; background: var(--color-gray-500); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-2);"></div>
+            <div class="text-xs">Gris 500<br>#737373</div>
+          </div>
+          <div style="width: 120px; text-align: center;">
+            <div style="width: 100%; height: 80px; background: var(--color-gray-300); border: 1px solid var(--border-color-light); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-2);"></div>
+            <div class="text-xs">Gris 300<br>#D4D4D4</div>
+          </div>
+          <div style="width: 120px; text-align: center;">
+            <div style="width: 100%; height: 80px; background: var(--color-gray-100); border: 1px solid var(--border-color-light); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-2);"></div>
+            <div class="text-xs">Gris 100<br>#F5F5F5</div>
+          </div>
+        </div>
+      </div>
+      
+      <div>
+        <h3 class="mb-4">Blanc</h3>
+        <div class="flex flex-wrap gap-4">
+          <div style="width: 120px; text-align: center;">
+            <div style="width: 100%; height: 80px; background: var(--color-white); border: 1px solid var(--border-color-light); border-radius: var(--border-radius-md); margin-bottom: var(--spacing-2);"></div>
+            <div class="text-xs">Blanc<br>#FFFFFF</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
